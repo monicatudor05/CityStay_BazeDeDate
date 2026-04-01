@@ -18,6 +18,7 @@ entity REZERVARE{
 }
 
 entity PLATA{
+  
   *plata_id <<PK>>
   --
   rezervare_id <<FK>>
