@@ -1,0 +1,136 @@
+@startuml
+
+entity Utilizator {
+    *utilizator_id: NUMBER(20) <<PK>>
+    --
+    prenume: VARCHAR(50)
+    nume: VARCHAR(50)
+    email:VARCHAR(100)
+    telefon:VARCHAR(20)
+    parola_hash:VARCHAR(255)
+    data_nasterii: DATE
+    poza_profil: VARCHAR(255)
+    data_creare: DATETIME
+}
+
+entity Rol {
+    *rol_id: INT <<PK>>
+    --
+    nume_rol: VARCHAR(255)
+}
+
+entity Utilizator_Rol {
+    *utilizator_id: INT <<PK, FK>>
+    *rol_id: INT <<PK, FK>>
+
+}
+
+
+entity Proprietate {
+    *proprietate_id: NUMBER(30) <<PK>>
+    --
+    gazda_id: NUMBER(30) <<FK>>
+    nume_proprietate: VARCHAR(255)
+    descriere: TEXT 
+    tip_proprietate: VARCHAR(100)
+    nr_maxim_persoane: NUMBER(50)
+    nr_dormitoare: NUMBER(50)
+    nr_bai: NUMBER(50)
+    nr_paturi: NUMBER(100)
+    pret_noapte: DECIMAL(10,2)
+    data_creare: DATETIME
+
+}
+
+entity Rezervare {
+    *rezervare_id: NUMBER(30) <<PK>>
+    --
+    proprietate_id: NUMBER(30) <<FK>>
+    client_id: NUMBER(30) <<FK>>
+    data_checkin: DATE
+    data_checkout: DATE
+    nr_persoane: NUMBER(50)
+    pret: DECIMAL(10,2)
+}
+
+entity Plata{
+    *plata_id: NUMBER(30) <<PK>>
+    --
+    rezervare_id: NUMBER(30) <<FK>>
+    suma: DECIMAL(10,2)
+    data_plata: DATETIME
+    status_plata: VARCHAR(50)
+    metoda_plata: VARCHAR(50)
+
+}
+
+entity Recenzie {
+    *recenzie_id: NUMBER(30) <<PK>>
+    --
+    rezervare_id: NUMBER(30) <<FK>>
+    comentariu: TEXT
+    rating: INT
+    data_recenzie: DATETIME
+
+}
+
+entity Facilitate{
+    *facilitate_id: NUMBER(30) <<PK>>
+    --
+    nume_facilitate: VARCHAR(255)
+}
+
+entity Proprietate_Facilitate{
+    *proprietate_id: INT <<PK, FK>>
+    *facilitate_id: INT <<PK, FK>>
+}
+
+entity Imagini_Proprietate{
+    *imagine_id: NUMBER(100) <<PK>>
+    --
+    proprietate_id: NUMBER(30) <<FK>>
+    url_imagine: VARCHAR(255)
+    este_principala: BOOLEAN
+    data_upload: DATETIME
+}
+
+entity Wishlist{
+    *utilizator_id: INT <<PK, FK>>
+    *proprietate_id: INT <<PK, FK>>
+    data_adaugare: DATETIME
+}
+
+entity Disponibilitate{
+    *disponibilitate_id: NUMBER(30) <<PK>>
+    --
+    proprietate_id: NUMBER(30) <<FK>>
+    data_disponibila: DATE
+    status_disponibilitate: VARCHAR(50)
+    pret_special: DECIMAL(10,2)
+}
+
+Utilizator ||--o{ Utilizator_Rol
+Rol ||--o{ Utilizator_Rol
+
+Utilizator ||--o{ Proprietate
+
+Utilizator ||--o{ Rezervare
+Proprietate ||--o{ Rezervare
+
+
+Rezervare ||--o{ Plata
+
+Rezervare ||--|| Recenzie
+
+Facilitate ||--o{ Proprietate_Facilitate
+Proprietate ||--o{ Proprietate_Facilitate
+
+Proprietate ||--o{ Imagini_Proprietate
+
+Utilizator ||--o{ Wishlist
+Proprietate ||--o{ Wishlist
+
+Proprietate ||--o{ Disponibilitate
+
+
+@enduml

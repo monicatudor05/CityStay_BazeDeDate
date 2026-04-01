@@ -1,0 +1,9 @@
+@startuml
+
+entity Utilizatori
+entity Utilizatori_Roluri
+entity Roluri
+entity Proprietate
+
+Utilizatori "M(0)"-- "0" Utilizatori_Roluri
+@enduml
